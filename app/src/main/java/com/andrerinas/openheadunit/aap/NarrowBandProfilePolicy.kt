@@ -36,6 +36,13 @@ object NarrowBandProfilePolicy {
     /** What the resolution is lowered to, and never below: 480p was measured, 720p is the ceiling. */
     val CAPPED_RESOLUTION = Settings.Resolution._1280x720
 
+    /**
+     * The step below [CAPPED_RESOLUTION], for a low-end unit whose link has already proved it cannot
+     * carry video (sessions dropping within seconds with no frame). 800x480/30 is the profile that
+     * held on the 2.4 GHz hotspot where higher ones were dropped by the phone.
+     */
+    val DEEP_CAPPED_RESOLUTION = Settings.Resolution._800x480
+
     /** Above this is 5 GHz. Zero is "the platform would not say", never 2.4 GHz. */
     const val MAX_24GHZ_FREQUENCY_MHZ = 4000
 
@@ -127,10 +134,11 @@ object NarrowBandProfilePolicy {
         capEnabled: Boolean,
         sessionFrequencyMhz: Int = 0,
         bandUnreadable: Boolean = false,
-        linkProvedTooSlow: Boolean = false
+        linkProvedTooSlow: Boolean = false,
+        lowEndUnit: Boolean = false
     ): Settings.Resolution? =
         if (caps(supports5Ghz, wirelessSession, capEnabled, sessionFrequencyMhz, bandUnreadable, linkProvedTooSlow))
-            CAPPED_RESOLUTION
+            if (linkProvedTooSlow && lowEndUnit) DEEP_CAPPED_RESOLUTION else CAPPED_RESOLUTION
         else null
 
     /**

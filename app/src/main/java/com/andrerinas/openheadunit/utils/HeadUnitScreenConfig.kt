@@ -502,6 +502,7 @@ object HeadUnitScreenConfig {
                 sessionFrequencyMhz = WifiBandCapability.sessionFrequencyMhz(),
                 bandUnreadable = WifiBandCapability.bandUnreadable(),
                 linkProvedTooSlow = currentSettings.videoProfileStarvationCap,
+                lowEndUnit = currentSettings.lowEndMode,
             )?.let { protoForResolution(it, isPortraitDisplay) }
         } catch (e: Exception) {
             AppLog.d("HeadUnitScreenConfig: could not evaluate the band ceiling: ${e.message}")
