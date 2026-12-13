@@ -28,6 +28,23 @@ object PhoneHub {
     /** Headunit Reloaded: its CarPlay works on units where DiPlay's Bluetooth route does not. */
     const val HEADUNIT_RELOADED_PACKAGE = "gb.xxy.hr"
 
+    /** EasyControlFork (GPL-3.0): mirrors and controls an Android phone over USB or Wi-Fi. */
+    const val SCREEN_SHARE_PACKAGE = "com.daitj.easycontrolfork.app"
+    private const val SCREEN_SHARE_DOWNLOAD = "https://apt.izzysoft.de/packages/com.daitj.easycontrolfork.app/"
+
+    /** Opens Android screen share, or its download page when it is not installed yet. */
+    fun openScreenShare(context: Context) {
+        val launch = context.packageManager.getLaunchIntentForPackage(SCREEN_SHARE_PACKAGE)
+        val intent = launch ?: Intent(Intent.ACTION_VIEW, android.net.Uri.parse(SCREEN_SHARE_DOWNLOAD))
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+        try {
+            context.startActivity(intent)
+            AppLog.i("PhoneHub: screen share ${if (launch != null) "opened" else "not installed; opened its download page"}")
+        } catch (e: Exception) {
+            AppLog.w("PhoneHub: could not open screen share", e)
+        }
+    }
+
     fun isInstalled(context: Context, pkg: String): Boolean =
         context.packageManager.getLaunchIntentForPackage(pkg) != null
     /** Built-in AirPlay, the default: not a package, handled in-process. */

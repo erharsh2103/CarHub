@@ -11,6 +11,8 @@
         <package android:name="com.shihab.diplay" />
         <!-- Headunit Reloaded: its CarPlay is what the iPhone is handed to by default. -->
         <package android:name="gb.xxy.hr" />
+        <!-- EasyControlFork: Android phone screen share. -->
+        <package android:name="com.daitj.easycontrolfork.app" />
         <package android:name="com.xygala.bluetooth" />
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.syu.ms" />
@@ -509,6 +511,20 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_paths" />
         </provider>
+        <!-- "CarHub Screen": mirrors the Android phone's screen through EasyControlFork. -->
+        <activity
+            android:name=".main.ScreenShareActivity"
+            android:exported="true"
+            android:label="@string/screen_share_launcher"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- Manual "connect iPhone" icon: opens AirPlay (or the chosen CarPlay app) on tap. -->
         <activity
             android:name=".main.IphoneConnectActivity"

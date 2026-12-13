@@ -916,6 +916,7 @@
     <string name="iphone_target_hur">CarPlay (HUR)</string>
     <string name="iphone_target_airplay">AirPlay</string>
     <string name="iphone_target_diplay">DiPlay</string>
+    <string name="screen_share_launcher">CarHub Screen</string>
     <string name="iphone_connect_launcher">CarHub iPhone</string>
     <string name="iphone_handoff">Auto-open for iPhone</string>
     <string name="iphone_handoff_summary">Open the iPhone app automatically when an iPhone connects. Off by default.</string>
